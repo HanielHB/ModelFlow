@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Primer Mes de Novios</title>
+    <style>
+        /*
+         * Estilos base para la tarjeta. Se utiliza un degradado suave en tonos
+         * rosa como fondo y un contenedor centrado para el mensaje principal.
+         */
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Helvetica", "Arial", sans-serif;
+            background: linear-gradient(45deg, #ffd1dc, #ffe6f2, #faf0fa);
+        }
+
+        /* Contenedor del mensaje. Se sitúa por encima de las animaciones
+         * con z‑index alto y se utiliza un fondo semitransparente para
+         * resaltar el texto sin ocultar del todo los corazones.
+         */
+        #mensaje {
+            position: relative;
+            z-index: 10;
+            color: #c2185b;
+            font-size: 2.2rem;
+            text-align: center;
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            line-height: 1.5;
+        }
+
+        /* Forma básica del corazón. Un div rotado 45 grados con pseudo‑
+         * elementos ::before y ::after para completar la figura redondeada. La
+         * animación floatUp animará la posición y el tamaño de los corazones.
+         * La herencia de background permite que el color definido desde
+         * JavaScript se aplique tanto al contenedor como a los pseudo‑
+         * elementos, siguiendo la técnica descrita en la referencia【980564302965741†L56-L104】.
+         */
+        .corazon {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: #ff99cc;
+            transform: rotate(-45deg);
+            animation: floatUp 8s linear infinite;
+            z-index: 1;
+        }
+        .corazon::before,
+        .corazon::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: 50%;
+        }
+        .corazon::before {
+            top: -50%;
+            left: 0;
+        }
+        .corazon::after {
+            top: 0;
+            left: 50%;
+        }
+
+        /* Animación que hace flotar los corazones hacia arriba. A lo largo de
+         * la animación se aumenta ligeramente el tamaño y se va
+         * desvaneciendo la opacidad para un efecto más suave. */
+        @keyframes floatUp {
+            0% {
+                transform: rotate(-45deg) translate(0, 0) scale(0.6);
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(-45deg) translate(0, -100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /*============================
+         * Flores rosas que brotan
+         * Cada flor es un contenedor con cinco pétalos girados. Se
+         * utiliza una animación simple de escala y opacidad para simular
+         * la apertura de la flor.
+         ============================*/
+        .flor {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            pointer-events: none;
+            animation: florecer 4s ease-out forwards;
+        }
+        .flor .petalo {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at center, #ffb7c5 40%, #ff69b4 60%);
+            border-radius: 50%;
+            transform-origin: 50% 100%;
+        }
+        .flor .petalo:nth-child(1) { transform: rotate(0deg) translateY(-14px); }
+        .flor .petalo:nth-child(2) { transform: rotate(72deg) translateY(-14px); }
+        .flor .petalo:nth-child(3) { transform: rotate(144deg) translateY(-14px); }
+        .flor .petalo:nth-child(4) { transform: rotate(216deg) translateY(-14px); }
+        .flor .petalo:nth-child(5) { transform: rotate(288deg) translateY(-14px); }
+
+        @keyframes florecer {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Centro de la flor */
+        .flor .centro {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #f2c618;
+            border-radius: 50%;
+            top: 9px;
+            left: 9px;
+        }
+
+        /*============================
+         * Gatita inspirada en Hello Kitty
+         * Se dibuja con varios elementos y pseudo‑elementos para crear
+         * la cabeza, orejas, ojos, nariz, bigotes y un lazo rosa.
+         ============================*/
+        .gatita {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 120px;
+            height: 90px;
+            background: #fff;
+            border: 3px solid #ff6eb4;
+            border-radius: 60px 60px 50px 50px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 5;
+        }
+        /* Orejas */
+        .gatita::before,
+        .gatita::after {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border: 3px solid #ff6eb4;
+            /* orejas con parte inferior recta */
+            border-radius: 50% 50% 0 0;
+            top: -20px;
+        }
+        .gatita::before { left: 5px; }
+        .gatita::after { right: 5px; }
+        /* Lazo */
+        .lazo {
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            width: 15px;
+            height: 15px;
+            background: #ff6eb4;
+            border-radius: 50%;
+        }
+        .lazo::before,
+        .lazo::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff6eb4;
+            border-radius: 50%;
+            top: -2px;
+        }
+        .lazo::before { left: -15px; }
+        .lazo::after { right: -15px; }
+        /* Ojos */
+        .ojo {
+            position: absolute;
+            top: 35px;
+            width: 12px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+        }
+        .ojo.izquierda { left: 30px; }
+        .ojo.derecha  { right: 30px; }
+        /* Nariz */
+        .nariz {
+            position: absolute;
+            top: 55px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 8px;
+            background: #f2c618;
+            border-radius: 50%;
+        }
+        /* Bigotes */
+        .bigote {
+            position: absolute;
+            top: 55px;
+            width: 30px;
+            height: 2px;
+            background: #ff6eb4;
+            border-radius: 2px;
+        }
+        .bigote.izquierda1 { left: 10px; transform: rotate(-10deg); }
+        .bigote.izquierda2 { left: 10px; top: 60px; transform: rotate(10deg); }
+        .bigote.izquierda3 { left: 10px; top: 65px; transform: rotate(0deg); }
+        .bigote.derecha1  { right: 10px; transform: rotate(10deg); }
+        .bigote.derecha2  { right: 10px; top: 60px; transform: rotate(-10deg); }
+        .bigote.derecha3  { right: 10px; top: 65px; transform: rotate(0deg); }
+    </style>
+</head>
+<body>
+    <!-- Mensaje principal para celebrar el mes de novios. El contenido se
+         escribirá letra a letra mediante JavaScript para un efecto
+         romántico de máquina de escribir. -->
+    <div id="mensaje"></div>
+
+    <!-- Gatita inspirada en Hello Kitty -->
+    <div class="gatita">
+        <div class="lazo"></div>
+        <div class="ojo izquierda"></div>
+        <div class="ojo derecha"></div>
+        <div class="nariz"></div>
+        <div class="bigote izquierda1"></div>
+        <div class="bigote izquierda2"></div>
+        <div class="bigote izquierda3"></div>
+        <div class="bigote derecha1"></div>
+        <div class="bigote derecha2"></div>
+        <div class="bigote derecha3"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Paleta de colores pastel en tonos rosas y complementarios
+            const colores = [
+                '#ff99cc', // rosa suave
+                '#ff6b81', // coral rosado
+                '#ffa6c1', // rosa pastel
+                '#ff4d94', // fucsia
+                '#f8c8dc', // rosa pálido
+                '#ef88b6', // magenta suave
+                '#ffd1dc'  // rosa muy claro
+            ];
+
+            /**
+             * Crea un corazón con color, posición y tamaño aleatorios.
+             * Se utiliza la técnica de los pseudo‑elementos ::before y
+             * ::after descrita en la referencia【980564302965741†L94-L106】 para dibujar
+             * un corazón rotando un cuadrado y añadiendo dos círculos.
+             */
+            function crearCorazon() {
+                const corazon = document.createElement('div');
+                corazon.className = 'corazon';
+                // Color aleatorio
+                const color = colores[Math.floor(Math.random() * colores.length)];
+                corazon.style.background = color;
+
+                // Posición horizontal aleatoria en viewport width (0-100%)
+                const izquierda = Math.random() * 100;
+                corazon.style.left = `${izquierda}vw`;
+                // Tamaño aleatorio entre 15 y 35 px
+                const tamanio = Math.random() * 20 + 15;
+                corazon.style.width = `${tamanio}px`;
+                corazon.style.height = `${tamanio}px`;
+                // Duración aleatoria entre 5 y 10 segundos
+                const duracion = Math.random() * 5 + 5;
+                corazon.style.animationDuration = `${duracion}s`;
+                // Añadir el elemento al body
+                document.body.appendChild(corazon);
+                // Eliminar el corazón una vez terminada la animación
+                setTimeout(() => {
+                    corazon.remove();
+                }, duracion * 1000);
+            }
+
+            // Efecto de máquina de escribir para el mensaje
+            const textoMensaje =
+                '09/07/2025\n¡Feliz primer mes de novios!\nGracias por este hermoso comienzo\nTe Quiero un mundo mi Linda. ❤️';
+            const contenedorMensaje = document.getElementById('mensaje');
+            let indice = 0;
+            function escribirMensaje() {
+                // Reemplazar saltos de línea por <br> para HTML
+                contenedorMensaje.innerHTML = textoMensaje
+                    .slice(0, indice)
+                    .replace(/\n/g, '<br>');
+                if (indice < textoMensaje.length) {
+                    indice++;
+                    setTimeout(escribirMensaje, 80);
+                }
+            }
+
+            // Iniciar animación de escritura y de corazones
+            escribirMensaje();
+            setInterval(crearCorazon, 500);
+
+            /**
+             * Crea una flor con cinco pétalos en una posición y tamaño aleatorios.
+             * La flor aparece con una animación de "florecer" definida en CSS y
+             * luego se desvanece por sí sola. Esto aporta un toque de flores
+             * rosas abriéndose en la tarjeta.
+             */
+            function crearFlor() {
+                const flor = document.createElement('div');
+                flor.className = 'flor';
+                // Posición aleatoria en la pantalla
+                flor.style.left = `${Math.random() * 100}vw`;
+                flor.style.top  = `${Math.random() * 80}vh`;
+                // Tamaño aleatorio (se escala el contenedor)
+                const escala = Math.random() * 0.5 + 0.8;
+                flor.style.transform = `scale(${escala})`;
+                // Construir pétalos
+                for (let i = 0; i < 5; i++) {
+                    const petalo = document.createElement('div');
+                    petalo.className = 'petalo';
+                    flor.appendChild(petalo);
+                }
+                // añadir centro de la flor
+                const centro = document.createElement('div');
+                centro.className = 'centro';
+                flor.appendChild(centro);
+                document.body.appendChild(flor);
+                // Retirar la flor tras 6 segundos
+                setTimeout(() => {
+                    flor.remove();
+                }, 6000);
+            }
+            // Generar flores cada 2 segundos
+            setInterval(crearFlor, 2000);
+        });
+    </script>
+</body>
+</html>
